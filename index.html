@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PipMaster - Trading Hub</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080f1c;color:#f1f5f9;font-family:Arial,sans-serif}
+header{padding:18px 6%;display:flex;justify-content:space-between;align-items:center;background:#101b2c;border-bottom:1px solid #263449}
+.logo{font-size:25px;font-weight:bold;color:#fff}
+.logo span{color:#16c784}
+nav a{color:#cbd5e1;text-decoration:none;margin:0 8px;font-size:14px}
+button,.btn{background:#16c784;color:#07130e;border:0;padding:11px 17px;border-radius:7px;font-weight:bold;cursor:pointer}
+.hero{text-align:center;padding:90px 20px;background:radial-gradient(ellipse at top,#174039,#080f1c 70%)}
+.hero h1{font-size:48px;margin:20px 0}
+.hero h1 span{color:#16c784}
+.hero p{color:#a5b4c7;max-width:600px;margin:0 auto 25px;line-height:1.7}
+section{padding:55px 7%}
+.heading{text-align:center;margin-bottom:30px}
+.heading p{color:#94a3b8;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:17px}
+.card{background:#111e30;border:1px solid #26364d;padding:24px;border-radius:12px}
+.card h3{margin:12px 0}
+.card p{color:#9eafc4;line-height:1.6;font-size:14px}
+.icon{font-size:30px}
+.signal{border-left:4px solid #16c784}
+footer{text-align:center;padding:30px;color:#94a3b8;border-top:1px solid #263449}
+@media(max-width:600px){
+nav{display:none}
+.hero h1{font-size:37px}
+.grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">Pip<span>Master</span></div>
+<nav>
+<a href="#home">Home</a>
+<a href="#forex">Forex</a>
+<a href="#signals">Signals</a>
+<a href="#academy">Academy</a>
+<a href="#tools">Tools</a>
+</nav>
+<button onclick="toggleLang()" id="lang">اردو</button>
+</header>
+
+<div class="hero" id="home">
+<p style="color:#16c784">WELCOME TO PIPMASTER</p>
+<h1>Trade Smarter.<br><span>Learn Better.</span></h1>
+<p data-en="Your complete destination for forex education, trading signals, market analysis and professional tools."
+data-ur="فاریکس تعلیم، ٹریڈنگ سگنلز اور مارکیٹ تجزیے کے لیے آپ کی مکمل ویب سائٹ۔">
+Your complete destination for forex education, trading signals, market analysis and professional tools.
+</p>
+<a href="#forex" class="btn">Explore Now</a>
+</div>
+
+<section id="forex">
+<div class="heading">
+<h2>Explore PipMaster</h2>
+<p>Everything you need to understand trading.</p>
+</div>
+<div class="grid">
+<div class="card"><div class="icon">📈</div><h3>Forex Trading</h3><p>Learn Forex, XAUUSD, currency pairs and technical analysis.</p></div>
+<div class="card"><div class="icon">🏦</div><h3>Prop Firms</h3><p>Explore funded accounts, challenges and trading rules.</p></div>
+<div class="card" id="academy"><div class="icon">🎓</div><h3>Trading Academy</h3><p>Learn trading from beginner to advanced level.</p></div>
+<div class="card" id="tools"><div class="icon">🧮</div><h3>Trading Tools</h3><p>Explore risk management and trading calculators.</p></div>
+</div>
+</section>
+
+<section id="signals">
+<div class="heading">
+<h2>Trading Signals</h2>
+<p>Market ideas and educational analysis.</p>
+</div>
+<div class="card signal">
+<h3>📊 Signal Updates</h3>
+<p>Trading signals will be published here by the PipMaster administrator.</p>
+<p style="margin-top:12px;color:#16c784">Coming Soon</p>
+</div>
+</section>
+
+<section>
+<div class="heading"><h2>Risk Calculator</h2><p>Calculate hypothetical trade risk.</p></div>
+<div class="card">
+<label>Account Balance ($)</label>
+<input id="balance" type="number" placeholder="1000" style="padding:12px;width:100%;margin:12px 0">
+<label>Risk Percentage (%)</label>
+<input id="risk" type="number" placeholder="1" style="padding:12px;width:100%;margin:12px 0">
+<button onclick="calc()">Calculate</button>
+<h3 id="result" style="margin-top:20px;color:#16c784">Result will appear here.</h3>
+</div>
+</section>
+
+<footer>
+<div class="logo">Pip<span>Master</span></div>
+<p>Learn. Analyze. Understand.</p>
+<p style="margin-top:12px">Educational purposes only. Trading involves risk.</p>
+<p>© 2026 PipMaster</p>
+</footer>
+
+<script>
+function calc(){
+let b=Number(document.getElementById('balance').value);
+let r=Number(document.getElementById('risk').value);
+if(!Number.isFinite(b)||!Number.isFinite(r)||b<=0||r<=0||r>100){
+document.getElementById('result').innerText='Enter valid values.';
+return;
+}
+document.getElementById('result').innerText='Risk Amount: $'+(b*r/100).toFixed(2);
+}
+function toggleLang(){
+document.querySelectorAll('[data-en]').forEach(el=>{
+el.innerText=el.dataset.ur;
+});
+document.getElementById('lang').innerText='English';
+}
+</script>
+</body>
+</html>
